@@ -1,0 +1,697 @@
+[
+  {
+    "name": "BBC World",
+    "url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+    "category": "politics"
+  },
+  {
+    "name": "Guardian World",
+    "url": "https://www.theguardian.com/world/rss",
+    "category": "politics"
+  },
+  {
+    "name": "Al Jazeera",
+    "url": "https://www.aljazeera.com/xml/rss/all.xml",
+    "category": "politics"
+  },
+  {
+    "name": "CNN World",
+    "url": "http://rss.cnn.com/rss/edition_world.rss",
+    "category": "politics"
+  },
+  {
+    "name": "NPR News",
+    "url": "https://feeds.npr.org/1001/rss.xml",
+    "category": "politics"
+  },
+  {
+    "name": "France 24",
+    "url": "https://www.france24.com/en/rss",
+    "category": "politics"
+  },
+  {
+    "name": "Defense One",
+    "url": "https://www.defenseone.com/rss/all/",
+    "category": "defense"
+  },
+  {
+    "name": "War on the Rocks",
+    "url": "https://warontherocks.com/feed/",
+    "category": "defense"
+  },
+  {
+    "name": "Breaking Defense",
+    "url": "https://breakingdefense.com/feed/",
+    "category": "defense"
+  },
+  {
+    "name": "Hacker News",
+    "url": "https://hnrss.org/frontpage",
+    "category": "tech"
+  },
+  {
+    "name": "Ars Technica",
+    "url": "https://feeds.arstechnica.com/arstechnica/index",
+    "category": "tech"
+  },
+  {
+    "name": "The Verge",
+    "url": "https://www.theverge.com/rss/index.xml",
+    "category": "tech"
+  },
+  {
+    "name": "MIT Tech Review",
+    "url": "https://www.technologyreview.com/feed/",
+    "category": "tech"
+  },
+  {
+    "name": "Krebs Security",
+    "url": "https://krebsonsecurity.com/feed/",
+    "category": "cyber"
+  },
+  {
+    "name": "The Hacker News",
+    "url": "https://feeds.feedburner.com/TheHackersNews",
+    "category": "cyber"
+  },
+  {
+    "name": "Dark Reading",
+    "url": "https://www.darkreading.com/rss.xml",
+    "category": "cyber"
+  },
+  {
+    "name": "CNBC",
+    "url": "https://www.cnbc.com/id/100003114/device/rss/rss.html",
+    "category": "finance"
+  },
+  {
+    "name": "Yahoo Finance",
+    "url": "https://finance.yahoo.com/news/rssindex",
+    "category": "finance"
+  },
+  {
+    "name": "MarketWatch",
+    "url": "https://feeds.content.dowjones.io/public/rss/mw_topstories.rss",
+    "category": "finance"
+  },
+  {
+    "name": "BBC Middle East",
+    "url": "https://feeds.bbci.co.uk/news/world/middle_east/rss.xml",
+    "category": "regional"
+  },
+  {
+    "name": "BBC Asia",
+    "url": "https://feeds.bbci.co.uk/news/world/asia/rss.xml",
+    "category": "regional"
+  },
+  {
+    "name": "BBC Africa",
+    "url": "https://feeds.bbci.co.uk/news/world/africa/rss.xml",
+    "category": "regional"
+  },
+  {
+    "name": "BBC Europe",
+    "url": "https://feeds.bbci.co.uk/news/world/europe/rss.xml",
+    "category": "regional"
+  },
+  {
+    "name": "WHO",
+    "url": "https://www.who.int/rss-feeds/news-english.xml",
+    "category": "science"
+  },
+  {
+    "name": "UN News",
+    "url": "https://news.un.org/feed/subscribe/en/news/all/rss.xml",
+    "category": "science"
+  },
+  {
+    "name": "The Hindu - India",
+    "url": "https://www.thehindu.com/feeder/default.rss",
+    "category": "regional"
+  },
+  {
+    "name": "Times of India",
+    "url": "https://timesofindia.indiatimes.com/rssfeedstopstories.cms",
+    "category": "regional"
+  },
+  {
+    "name": "NDTV India",
+    "url": "https://feeds.feedburner.com/ndtvnews-top-stories",
+    "category": "regional"
+  },
+  {
+    "name": "India Today",
+    "url": "https://www.indiatoday.in/rss/home",
+    "category": "regional"
+  },
+  {
+    "name": "News18 India",
+    "url": "https://www.news18.com/rss/india.xml",
+    "category": "regional"
+  },
+  {
+    "name": "Business Standard",
+    "url": "https://www.business-standard.com/rss/homepage-topstories.rss",
+    "category": "finance"
+  },
+  {
+    "name": "Firstpost",
+    "url": "https://www.firstpost.com/feed/",
+    "category": "regional"
+  },
+  {
+    "name": "BBC India",
+    "url": "https://feeds.bbci.co.uk/news/world/asia/india/rss.xml",
+    "category": "regional"
+  },
+  {
+    "name": "Gadgets 360",
+    "url": "https://feeds.feedburner.com/gadgets360-english",
+    "category": "tech"
+  },
+  {
+    "name": "Reuters India",
+    "url": "https://www.reuters.com/world/india/",
+    "category": "regional"
+  },
+  {
+    "name": "TechCrunch",
+    "url": "https://techcrunch.com/feed/",
+    "category": "tech"
+  },
+  {
+    "name": "Wired",
+    "url": "https://www.wired.com/feed/rss",
+    "category": "tech"
+  },
+  {
+    "name": "Engadget",
+    "url": "https://www.engadget.com/rss.xml",
+    "category": "tech"
+  },
+  {
+    "name": "CNET",
+    "url": "https://www.cnet.com/rss/news/",
+    "category": "tech"
+  },
+  {
+    "name": "Bloomberg",
+    "url": "https://www.bloomberg.com/feeds/markets",
+    "category": "finance"
+  },
+  {
+    "name": "Financial Times",
+    "url": "https://www.ft.com/rss/home",
+    "category": "finance"
+  },
+  {
+    "name": "Wall Street Journal",
+    "url": "https://feeds.a.dj.com/rss/WSJcomUSBusiness",
+    "category": "finance"
+  },
+  {
+    "name": "Reuters Finance",
+    "url": "https://www.reuters.com/business/finance/rss",
+    "category": "finance"
+  },
+  {
+    "name": "TJournal",
+    "url": "https://tjournal.ru/rss",
+    "category": "tech"
+  },
+  {
+    "name": "Habr",
+    "url": "https://habr.com/ru/rss/all/",
+    "category": "tech"
+  },
+  {
+    "name": "CNews",
+    "url": "https://www.cnews.ru/rss",
+    "category": "tech"
+  },
+  {
+    "name": "Vedomosti Tech",
+    "url": "https://www.vedomosti.ru/rss/rubric/technology",
+    "category": "tech"
+  },
+  {
+    "name": "Kommersant Tech",
+    "url": "https://www.kommersant.ru/RSS/news.xml",
+    "category": "tech"
+  },
+  {
+    "name": "The Moscow Times",
+    "url": "https://www.themoscowtimes.com/rss/news",
+    "category": "politics"
+  },
+  {
+    "name": "TASS News Agency",
+    "url": "https://tass.com/rss/v2.xml",
+    "category": "politics"
+  },
+  {
+    "name": "Reuters - Russia",
+    "url": "https://www.reuters.com/world/russia/rss/",
+    "category": "politics"
+  },
+  {
+    "name": "Russia Today",
+    "url": "https://www.rt.com/rss/",
+    "category": "politics"
+  },
+  {
+    "name": "TechCrunch India",
+    "url": "https://techcrunch.com/category/india/feed/",
+    "category": "tech"
+  },
+  {
+    "name": "The Indian Express Technology",
+    "url": "https://indianexpress.com/section/technology/feed/",
+    "category": "tech"
+  },
+  {
+    "name": "Business Standard Technology",
+    "url": "https://www.business-standard.com/rss/technology-108.rss",
+    "category": "tech"
+  },
+  {
+    "name": "Inc42",
+    "url": "https://inc42.com/feed/",
+    "category": "tech"
+  },
+  {
+    "name": "CyRAACS Cyber Security Blog",
+    "url": "https://cyraacs.com/feed",
+    "category": "cyber"
+  },
+  {
+    "name": "Seqrite Enterprise Security Blog",
+    "url": "https://seqrite.com/blog/feed",
+    "category": "cyber"
+  },
+  {
+    "name": "Cyber Security Hive",
+    "url": "https://cybersecurityhive.com/feed",
+    "category": "cyber"
+  },
+  {
+    "name": "Cyberops Blog",
+    "url": "https://cyberops.in/blog/feed",
+    "category": "cyber"
+  },
+  {
+    "name": "Times of India - India News",
+    "url": "https://timesofindia.indiatimes.com/rssfeed_India.cms",
+    "category": "regional"
+  },
+  {
+    "name": "The Hindu - National News",
+    "url": "https://www.thehindu.com/news/national/rssfeed/?id=227987",
+    "category": "regional"
+  },
+  {
+    "name": "Indian Express - National News",
+    "url": "https://indianexpress.com/section/india-news/feed/",
+    "category": "regional"
+  },
+  {
+    "name": "NDTV News - Latest",
+    "url": "https://feeds.feedburner.com/ndtvnews-latest",
+    "category": "regional"
+  },
+  {
+    "name": "India Today - Latest",
+    "url": "https://www.indiatoday.in/rss/latest.xml",
+    "category": "regional"
+  },
+  {
+    "name": "HT Tech",
+    "url": "https://tech.hindustantimes.com/rss",
+    "category": "tech"
+  },
+  {
+    "name": "Startup Updates",
+    "url": "https://startupupdates.in/rss-feed/",
+    "category": "tech"
+  },
+  {
+    "name": "IndiaTechDesk",
+    "url": "https://indiatechdesk1.rssing.com/chan-80601772/index-latest.php",
+    "category": "tech"
+  },
+  {
+    "name": "The Balanced News - Startup & Innovation",
+    "url": "https://thebalanced.news/feeds/startup-innovation",
+    "category": "tech"
+  },
+  {
+    "name": "TechGenyz",
+    "url": "http://feeds.feedburner.com/techgenyz",
+    "category": "tech"
+  },
+  {
+    "name": "The Print Politics",
+    "url": "https://theprint.in/category/politics/feed/",
+    "category": "politics"
+  },
+  {
+    "name": "Indian Express Politics",
+    "url": "https://indianexpress.com/section/politics/feed/",
+    "category": "politics"
+  },
+  {
+    "name": "Times of India Politics",
+    "url": "https://timesofindia.indiatimes.com/rssfeeds/296589292.cms",
+    "category": "politics"
+  },
+  {
+    "name": "Organiser",
+    "url": "https://organiser.org/feed",
+    "category": "politics"
+  },
+  {
+    "name": "The Hindu",
+    "url": "https://www.thehindu.com/news/national/?service=rss",
+    "category": "politics"
+  },
+  {
+    "name": "Broadsword by Ajai Shukla",
+    "url": "https://ajaishukla.com/feeds/posts/default",
+    "category": "defense"
+  },
+  {
+    "name": "National Defence",
+    "url": "https://nationaldefence.in/feed",
+    "category": "defense"
+  },
+  {
+    "name": "StratPost",
+    "url": "https://stratpost.com/feed",
+    "category": "defense"
+  },
+  {
+    "name": "Defence Star",
+    "url": "https://defencestar.in/feed",
+    "category": "defense"
+  },
+  {
+    "name": "Indian Defence News",
+    "url": "https://indiandefensenews.in/feeds/posts/default",
+    "category": "defense"
+  },
+  {
+    "name": "Business Standard Tech",
+    "url": "https://www.business-standard.com/rss/technology-101.rss",
+    "category": "tech"
+  },
+  {
+    "name": "Livefist",
+    "url": "https://www.livefistdefence.com/feed/",
+    "category": "defense"
+  },
+  {
+    "name": "IDRW - Indian Defence Research Wing",
+    "url": "https://idrw.org/feed/",
+    "category": "defense"
+  },
+  {
+    "name": "Defence Aviation Post",
+    "url": "https://defenceaviationpost.com/feed/",
+    "category": "defense"
+  },
+  {
+    "name": "Sarkaripaper - Defence",
+    "url": "https://www.sarkaripaper.net/category/defence/feed/",
+    "category": "defense"
+  },
+  {
+    "name": "Entrackr",
+    "url": "https://entrackr.com/feed/",
+    "category": "tech"
+  },
+  {
+    "name": "YourStory",
+    "url": "https://yourstory.com/feed",
+    "category": "tech"
+  },
+  {
+    "name": "TechCircle",
+    "url": "https://techcircle.in/rss-feed",
+    "category": "tech"
+  },
+  {
+    "name": "Medianama",
+    "url": "https://www.medianama.com/feed/",
+    "category": "tech"
+  },
+  {
+    "name": "Analytics India Magazine",
+    "url": "https://analyticsindiamag.com/feed/",
+    "category": "tech"
+  },
+  {
+    "name": "Gadgets 360 Cybersecurity",
+    "url": "https://gadgets360.com/news/rss-feeds/technology-news.xml",
+    "category": "cyber"
+  },
+  {
+    "name": "Inc42 Cybersecurity",
+    "url": "https://inc42.com/startups/cyber-security/feed/",
+    "category": "cyber"
+  },
+  {
+    "name": "Business Standard Cybersecurity",
+    "url": "https://www.business-standard.com/rss/technology/cyber-security-106.rss",
+    "category": "cyber"
+  },
+  {
+    "name": "Livemint Technology",
+    "url": "https://www.livemint.com/rss/technology",
+    "category": "tech"
+  },
+  {
+    "name": "Data Security Council of India",
+    "url": "https://dsci.in/rss.xml",
+    "category": "cyber"
+  },
+  {
+    "name": "Moneycontrol India",
+    "url": "https://www.moneycontrol.com/rss/news.xml",
+    "category": "finance"
+  },
+  {
+    "name": "Economic Times",
+    "url": "https://economictimes.indiatimes.com/rssfe avoid",
+    "category": "finance"
+  },
+  {
+    "name": "Livemint",
+    "url": "https://www.livemint.com/rss/news",
+    "category": "finance"
+  },
+  {
+    "name": "Financial Express",
+    "url": "https://www.financialexpress.com/feed/",
+    "category": "finance"
+  },
+  {
+    "name": "Zee Business",
+    "url": "https://www.zeebiz.com/rss.xml",
+    "category": "finance"
+  },
+  {
+    "name": "The Hindu Science",
+    "url": "https://www.thehindu.com/sci-tech/science/feeder/default.rss",
+    "category": "science"
+  },
+  {
+    "name": "Indian Express Science",
+    "url": "https://indianexpress.com/section/science/feed/",
+    "category": "science"
+  },
+  {
+    "name": "India Today Science",
+    "url": "https://www.indiatoday.in/rss/science.xml",
+    "category": "science"
+  },
+  {
+    "name": "Down to Earth Science",
+    "url": "https://www.downtoearth.org.in/rss/science-and-technology",
+    "category": "science"
+  },
+  {
+    "name": "The Wire Science",
+    "url": "https://science.thewire.in/feed/",
+    "category": "science"
+  },
+  {
+    "name": "India Science Wire",
+    "url": "https://www.indiasciencewire.in/feed",
+    "category": "science"
+  },
+  {
+    "name": "Nature India",
+    "url": "https://www.nature.com/nindia/rss/current",
+    "category": "science"
+  },
+  {
+    "name": "Vigyan Prasar",
+    "url": "https://vigyanprasar.gov.in/feed/",
+    "category": "science"
+  },
+  {
+    "name": "Science Reporter",
+    "url": "https://www.scienceindia.in/rss.xml",
+    "category": "science"
+  },
+  {
+    "name": "The Wire",
+    "url": "https://thewire.in/rss-feed.xml",
+    "category": "politics"
+  },
+  {
+    "name": "The Print",
+    "url": "https://theprint.in/feed/",
+    "category": "politics"
+  },
+  {
+    "name": "Scroll.in",
+    "url": "https://scroll.in/rss.xml",
+    "category": "regional"
+  },
+  {
+    "name": "WION India",
+    "url": "https://www.wionews.com/feeds/india.xml",
+    "category": "regional"
+  },
+  {
+    "name": "The Quint",
+    "url": "https://www.thequint.com/rss",
+    "category": "politics"
+  },
+  {
+    "name": "South China Morning Post - China",
+    "url": "https://www.scmp.com/rss/91/feed",
+    "category": "politics"
+  },
+  {
+    "name": "China Daily",
+    "url": "https://www.chinadaily.com.cn/rss/world_rss.xml",
+    "category": "politics"
+  },
+  {
+    "name": "Radio Free Asia - China",
+    "url": "https://www.rfa.org/english/news/china/rss2.xml",
+    "category": "politics"
+  },
+  {
+    "name": "Nikkei Asia - China",
+    "url": "https://asia.nikkei.com/rss/feed/China.xml",
+    "category": "politics"
+  },
+  {
+    "name": "The Diplomat",
+    "url": "https://thediplomat.com/feed/",
+    "category": "politics"
+  },
+  {
+    "name": "ChinaFile",
+    "url": "https://www.chinafile.com/feed.xml",
+    "category": "regional"
+  },
+  {
+    "name": "SupChina",
+    "url": "https://supchina.com/feed/",
+    "category": "regional"
+  },
+  {
+    "name": "Jamestown Foundation - China Brief",
+    "url": "https://jamestown.org/feed/china-brief/",
+    "category": "defense"
+  },
+  {
+    "name": "Council on Foreign Relations - China",
+    "url": "https://www.cfr.org/rss/feed.xml?type=topic&topic=china",
+    "category": "politics"
+  },
+  {
+    "name": "Threatpost China",
+    "url": "https://threatpost.com/feed/",
+    "category": "cyber"
+  },
+  {
+    "name": "SecurityWeek China",
+    "url": "https://www.securityweek.com/feed/",
+    "category": "cyber"
+  },
+  {
+    "name": "ZDNet China",
+    "url": "https://www.zdnet.com/news/rss.xml",
+    "category": "tech"
+  },
+  {
+    "name": "TechCrunch China",
+    "url": "https://techcrunch.com/tag/china/feed/",
+    "category": "tech"
+  },
+  {
+    "name": "Wired Security",
+    "url": "https://www.wired.com/feed/category/security/latest/rss",
+    "category": "cyber"
+  },
+  {
+    "name": "Arctic Today",
+    "url": "https://www.arctictoday.com/feed/",
+    "category": "regional"
+  },
+  {
+    "name": "High North News",
+    "url": "https://www.highnorthnews.com/en/rss.xml",
+    "category": "regional"
+  },
+  {
+    "name": "The Arctic Institute",
+    "url": "https://www.thearcticinstitute.org/feed",
+    "category": "regional"
+  },
+  {
+    "name": "CBC News - North",
+    "url": "https://www.cbc.ca/rss/nb/rss.xml",
+    "category": "regional"
+  },
+  {
+    "name": "Eye on the Arctic",
+    "url": "https://www.rcinet.ca/eye-on-the-arctic/feed/",
+    "category": "regional"
+  },
+  {
+    "name": "The UB Post",
+    "url": "https://ubpost.mongolnews.mn/feed/",
+    "category": "regional"
+  },
+  {
+    "name": "Montsame News Agency",
+    "url": "https://montsame.mn/feed/",
+    "category": "regional"
+  },
+  {
+    "name": "News.MN",
+    "url": "https://news.mn/feed/",
+    "category": "regional"
+  },
+  {
+    "name": "Gogo.mn",
+    "url": "https://gogo.mn/feed/",
+    "category": "regional"
+  },
+  {
+    "name": "Ikon.mn",
+    "url": "https://ikon.mn/feed/",
+    "category": "regional"
+  },
+  {
+    "name": "Mongolian National Broadcaster",
+    "url": "https://mnb.mn/en/feed",
+    "category": "regional"
+  }
+]

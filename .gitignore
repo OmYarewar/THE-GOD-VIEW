@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.ai_settings.json
+.vscode/
+.idea/
+.system_generated/
+*.log
+.DS_Store
+.choices.json
+

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE GOD VIEW — Global Intelligence Dashboard</title>
+    <meta name="description" content="Real-time global intelligence dashboard with live news feeds, geospatial mapping, and AI-powered analysis.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+
+    <!-- Marked.js for Markdown rendering in AI replies -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div id="app-container">
+        <!-- ===== HEADER ===== -->
+        <header id="header">
+            <div id="header-left">
+                <div id="logo-mark">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.5">
+                        <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/>
+                        <line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/>
+                        <line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/>
+                    </svg>
+                </div>
+                <span id="header-title">THE GOD VIEW</span>
+                <span id="header-subtitle">GLOBAL INTELLIGENCE</span>
+            </div>
+            <div id="header-right">
+                <span id="digital-clock">--:--:--</span>
+                <div id="sys-indicator">
+                    <span id="sys-dot"></span>
+                    <span>ONLINE</span>
+                </div>
+                <button id="settings-btn" title="Settings" aria-label="Open Settings">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- ===== MAIN ===== -->
+        <main id="main-content">
+            <!-- LEFT: MAP -->
+            <section id="map-section">
+                <div id="map-toolbar">
+                    <span class="toolbar-label">GEOSPATIAL INTELLIGENCE</span>
+                    <div id="map-coords">
+                        <span id="coord-lat">LAT: 0.0000</span>
+                        <span class="coord-sep">/</span>
+                        <span id="coord-lng">LON: 0.0000</span>
+                        <span class="coord-sep">|</span>
+                        <span id="coord-zoom">Z: 2.0</span>
+                    </div>
+                </div>
+                <div id="map"></div>
+                <div id="country-toast" class="hidden"><span id="toast-name">—</span></div>
+            </section>
+
+            <!-- DRAG RESIZE HANDLE -->
+            <div id="panel-resize-handle" title="Drag to resize panels">
+                <div class="resize-grip"></div>
+            </div>
+
+            <!-- RIGHT: PANELS -->
+            <section id="intel-section">
+                <div id="tab-bar">
+                    <button class="tab active" data-tab="feed">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>
+                        LIVE FEED
+                    </button>
+                    <button class="tab" data-tab="dossier">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                        DOSSIER
+                    </button>
+                    <button class="tab" data-tab="threats">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                        THREATS
+                    </button>
+                    <button class="tab" data-tab="ai">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1.27A7 7 0 0 1 14 22h-4a7 7 0 0 1-6.73-3H2a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h1a7 7 0 0 1 7-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 0 1 2-2z"/><circle cx="9" cy="15" r="1"/><circle cx="15" cy="15" r="1"/></svg>
+                        AI ANALYST
+                    </button>
+                </div>
+
+                <div id="tab-content">
+                    <!-- ===== FEED TAB ===== -->
+                    <div id="panel-feed" class="tab-panel active">
+                        <!-- Feed mode toggle: Global vs Country -->
+                        <div id="feed-mode-bar">
+                            <div id="feed-mode-toggle">
+                                <button id="feed-mode-global" class="feed-mode-btn active" title="Show global feed">
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                                    GLOBAL
+                                </button>
+                                <button id="feed-mode-country" class="feed-mode-btn" disabled title="Select a country on the map first">
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                    <span id="feed-country-label">COUNTRY</span>
+                                </button>
+                            </div>
+                            <div id="feed-meta">
+                                <span id="feed-count">0 items</span>
+                                <button id="feed-refresh-btn" title="Refresh">↻</button>
+                            </div>
+                        </div>
+
+                        <!-- Category filter pills -->
+                        <div id="category-bar">
+                            <!-- Populated dynamically by JS -->
+                        </div>
+
+                        <ul id="feed-list">
+                            <li class="feed-loading">Establishing intelligence corridor...</li>
+                        </ul>
+                    </div>
+
+                    <!-- ===== DOSSIER TAB ===== -->
+                    <div id="panel-dossier" class="tab-panel">
+                        <div id="dossier-empty">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="1"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                            <p>Select a country on the map to view regional intelligence dossier.</p>
+                        </div>
+                        <div id="dossier-content" class="hidden">
+                            <div class="dossier-header-row">
+                                <h3 id="dossier-title">—</h3>
+                                <span id="dossier-risk" class="risk-badge">—</span>
+                            </div>
+                            <div class="dossier-fields">
+                                <div class="dossier-field">
+                                    <span class="field-label">COORDINATES</span>
+                                    <span id="dossier-coords" class="field-value">—</span>
+                                </div>
+                                <div class="dossier-field">
+                                    <span class="field-label">STATUS</span>
+                                    <span id="dossier-status" class="field-value">—</span>
+                                </div>
+                                <div class="dossier-field">
+                                    <span class="field-label">ASSESSMENT</span>
+                                    <span id="dossier-severity" class="field-value">—</span>
+                                </div>
+                            </div>
+                            <div id="dossier-summary">
+                                <span class="field-label">TACTICAL SUMMARY</span>
+                                <p id="dossier-desc">—</p>
+                            </div>
+                            <div id="regional-news">
+                                <span class="field-label">LOCALIZED NEWS</span>
+                                <ul id="regional-news-list"></ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ===== THREATS TAB ===== -->
+                    <div id="panel-threats" class="tab-panel">
+                        <div id="threat-header-bar">
+                            <span>GLOBAL THREAT INDEX</span>
+                            <span id="threat-pct">72%</span>
+                        </div>
+                        <div id="threat-bar-track">
+                            <div id="threat-bar-fill" style="width: 72%"></div>
+                        </div>
+                        <div id="threat-list"></div>
+                    </div>
+
+                    <!-- ===== AI TAB ===== -->
+                    <div id="panel-ai" class="tab-panel">
+                        <div id="ai-session-bar">
+                            <div id="ai-session-left">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                                <select id="ai-session-select" title="Switch chat session"></select>
+                            </div>
+                            <div id="ai-session-actions">
+                                <button id="ai-session-new" title="New session">
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                                </button>
+                                <button id="ai-session-delete" title="Delete session">
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div id="ai-chat-messages">
+                            <div class="ai-msg system">
+                                <div class="ai-msg-content">
+                                    <p><strong>GOD VIEW Intelligence Agent</strong> is online. Full workspace access enabled.</p>
+                                    <p>I can edit any file, manage RSS feeds, search the web, scrape pages, and modify this dashboard's code.</p>
+                                    <p class="ai-hint">⚙ Configure your API key in <strong>Settings</strong> to enable.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="ai-input-area">
+                            <input type="text" id="ai-input" placeholder="Ask the AI analyst..." autocomplete="off">
+                            <button id="ai-send-btn" title="Send message">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+    </div>
+
+    <!-- ===== SETTINGS MODAL ===== -->
+    <div id="settings-overlay" class="hidden">
+        <div id="settings-modal">
+            <div id="settings-header">
+                <h2>⚙ Settings</h2>
+                <button id="settings-close-btn" aria-label="Close">&times;</button>
+            </div>
+            <div id="settings-body">
+                <div class="settings-group">
+                    <h3>AI Configuration</h3>
+                    <p class="settings-desc">Connect any OpenAI-compatible API (OpenAI, Groq, OpenRouter, Ollama, etc.)</p>
+                    <label for="setting-base-url">API Base URL</label>
+                    <input type="url" id="setting-base-url" placeholder="https://api.openai.com/v1" value="https://api.openai.com/v1">
+                    <label for="setting-api-key">API Key</label>
+                    <input type="password" id="setting-api-key" placeholder="sk-...">
+                    <span id="key-status" class="key-not-set">No key configured</span>
+                    <label for="setting-model">Model ID</label>
+                    <input type="text" id="setting-model" placeholder="gpt-4o-mini" value="gpt-4o-mini">
+                </div>
+                <div class="settings-actions">
+                    <button id="settings-save-btn">Save Configuration</button>
+                    <span id="settings-feedback" class="hidden">Saved ✓</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

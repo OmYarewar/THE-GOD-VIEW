@@ -1,0 +1,91 @@
+/* Cyberpunk Terminal Aesthetics for The God View */
+
+Screen {
+    background: #000000;
+    color: #00ff00;
+    font-family: monospace;
+}
+
+#header {
+    layout: horizontal;
+    height: 3;
+    background: #000000;
+    border-bottom: double #00ff00;
+    padding: 0 1;
+}
+
+#header-title {
+    width: 60%;
+    content-align: left middle;
+    color: #00ff00;
+    text-style: bold;
+    height: 1fr;
+}
+
+#header-status {
+    width: 40%;
+    content-align: right middle;
+    color: #00ffff;
+    height: 1fr;
+}
+
+#main-layout {
+    layout: grid;
+    grid-size: 2;
+    grid-columns: 7fr 3fr;
+    height: 1fr;
+}
+
+#map-panel {
+    border: tall #00ff00;
+    border-title-color: #00ff00;
+    border-title-style: bold;
+    background: #000000;
+    padding: 1 1;
+    align: center middle;
+}
+
+#map-widget {
+    width: auto;
+    height: auto;
+    content-align: center middle;
+}
+
+#wire-panel {
+    border: tall #00ffff;
+    border-title-color: #00ffff;
+    border-title-style: bold;
+    background: #000000;
+    padding: 1 1;
+}
+
+#wire-list {
+    background: #000000;
+    color: #00ff00;
+    border: none;
+    height: 1fr;
+}
+
+ListItem {
+    background: #000000;
+    padding: 0;
+    margin: 0;
+    border: none;
+}
+
+ListItem:hover {
+    background: #0b1a0e;
+}
+
+ListItem:focus {
+    background: #0f2a14;
+}
+
+/* Custom Scrollbar Styles */
+ScrollBar {
+    background: #000000;
+    color: #00ffff;
+}
+ScrollBar > Slider {
+    background: #00ff00;
+}

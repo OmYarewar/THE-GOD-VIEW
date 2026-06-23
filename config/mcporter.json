@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "scrapling": {
+      "command": "/home/oki/THE GOD VIEW/.venv/bin/scrapling",
+      "args": [
+        "mcp"
+      ]
+    }
+  }
+}
