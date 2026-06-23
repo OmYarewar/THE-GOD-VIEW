@@ -870,3 +870,65 @@ async function sendAIMessage() {
 // ===== HELPERS =====
 function esc(str) { const d = document.createElement('div'); d.textContent = str; return d.innerHTML; }
 function hashStr(s) { let h = 0; for (let i = 0; i < s.length; i++) h = s.charCodeAt(i) + ((h << 5) - h); return h; }
+
+// ===== AUTO UPDATE LOGIC =====
+document.addEventListener("DOMContentLoaded", () => {
+    const updateOverlay = document.getElementById("update-overlay");
+    const updateCloseBtn = document.getElementById("update-close-btn");
+    const updateNowBtn = document.getElementById("update-now-btn");
+    const updateStatus = document.getElementById("update-status");
+    const updateFeedback = document.getElementById("update-feedback");
+
+    // Check for updates on startup
+    async function checkForUpdates() {
+        try {
+            const res = await fetch("/api/check-update");
+            if (res.ok) {
+                const data = await res.json();
+                if (data.update_available) {
+                    updateStatus.textContent = `${data.commits_behind} commit(s) behind origin/main.`;
+                    updateOverlay.classList.remove("hidden");
+                }
+            }
+        } catch (e) {
+            console.error("Failed to check for updates:", e);
+        }
+    }
+
+    if(updateCloseBtn) {
+        updateCloseBtn.addEventListener("click", () => {
+            updateOverlay.classList.add("hidden");
+        });
+    }
+
+    if(updateNowBtn) {
+        updateNowBtn.addEventListener("click", async () => {
+            updateNowBtn.disabled = true;
+            updateNowBtn.textContent = "Updating...";
+            updateFeedback.classList.remove("hidden", "error");
+            updateFeedback.textContent = "Pulling latest changes and restarting server...";
+
+            try {
+                const res = await fetch("/api/do-update", { method: "POST" });
+                const data = await res.json();
+
+                if (res.ok && data.success) {
+                    updateFeedback.textContent = "Update complete! Reloading in 3 seconds...";
+                    setTimeout(() => {
+                        window.location.reload();
+                    }, 3000);
+                } else {
+                    throw new Error(data.error || "Update failed.");
+                }
+            } catch (e) {
+                updateFeedback.classList.add("error");
+                updateFeedback.textContent = `Error: ${e.message}`;
+                updateNowBtn.disabled = false;
+                updateNowBtn.textContent = "Try Again";
+            }
+        });
+    }
+
+    // Give the server a tiny bit of time to start up before checking
+    setTimeout(checkForUpdates, 2000);
+});

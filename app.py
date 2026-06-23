@@ -853,6 +853,36 @@ def ai_chat():
 
     return Response(generate(), mimetype='application/x-ndjson')
 
+
+@app.route('/api/check-update', methods=['GET'])
+def check_update():
+    import subprocess
+    try:
+        # Fetch latest changes from origin
+        subprocess.run(['git', 'fetch', 'origin'], check=True, capture_output=True)
+        # Check if we are behind origin/main
+        result = subprocess.run(['git', 'rev-list', 'HEAD..origin/main', '--count'],
+                                capture_output=True, text=True, check=True)
+        count = int(result.stdout.strip())
+        return jsonify({"update_available": count > 0, "commits_behind": count})
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+@app.route('/api/do-update', methods=['POST'])
+def do_update():
+    import subprocess
+    try:
+        # Pull latest changes
+        subprocess.run(['git', 'pull', 'origin', 'main'], check=True, capture_output=True)
+
+        # Trigger reload by touching app.py
+        app_py_path = os.path.abspath(__file__)
+        os.utime(app_py_path, None)
+
+        return jsonify({"success": True, "message": "Updated successfully. Server restarting..."})
+    except Exception as e:
+        return jsonify({"success": False, "error": str(e)}), 500
+
 def get_mock_reports():
     now = datetime.now()
     reports = [
