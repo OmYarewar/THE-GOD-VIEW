@@ -21,6 +21,39 @@ const CAT_LABELS = {
     regional: "Regional", science: "Science"
 };
 
+// ===== SFX ENGINE =====
+const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+function playSfx(type) {
+    if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+    }
+    const osc = audioCtx.createOscillator();
+    const gainNode = audioCtx.createGain();
+
+    osc.connect(gainNode);
+    gainNode.connect(audioCtx.destination);
+
+    if (type === 'click') {
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(600, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(800, audioCtx.currentTime + 0.05);
+        gainNode.gain.setValueAtTime(0.1, audioCtx.currentTime);
+        gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.05);
+        osc.start(audioCtx.currentTime);
+        osc.stop(audioCtx.currentTime + 0.05);
+    } else if (type === 'notify') {
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(440, audioCtx.currentTime); // A4
+        osc.frequency.setValueAtTime(554.37, audioCtx.currentTime + 0.1); // C#5
+        gainNode.gain.setValueAtTime(0, audioCtx.currentTime);
+        gainNode.gain.linearRampToValueAtTime(0.05, audioCtx.currentTime + 0.05);
+        gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+        osc.start(audioCtx.currentTime);
+        osc.stop(audioCtx.currentTime + 0.3);
+    }
+}
+
 // ===== STATE =====
 let map = null, geojsonLayer = null;
 let globalFeedItems = [];
@@ -282,6 +315,7 @@ function initCategoryBar() {
         pill.dataset.cat = key;
         pill.innerHTML = `<span class="cat-dot" style="background:${CAT_COLORS[key]}"></span>${label}`;
         pill.addEventListener("click", () => {
+            playSfx('click');
             selectedCategory = key;
             document.querySelectorAll(".cat-pill").forEach(p => p.classList.remove("active"));
             pill.classList.add("active");
@@ -518,9 +552,13 @@ async function fetchFeed() {
         const res = await fetch("/api/feed");
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const items = await res.json();
+        const changed = globalFeedItems.length === 0 || (items.length > 0 && items[0].link !== globalFeedItems[0]?.link);
         globalFeedItems = items;
         renderFeedList();
         addSystemLog(`Feed refreshed: ${items.length} items loaded.`);
+        if (changed && items.length > 0) {
+            playSfx('notify');
+        }
     } catch (err) {
         console.error("Feed error:", err);
         document.getElementById("feed-list").innerHTML = `<li class="feed-loading">Feed connection interrupted. Retrying...</li>`;

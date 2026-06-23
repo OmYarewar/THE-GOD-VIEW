@@ -1,4 +1,6 @@
 import os
+import asyncio
+import email.utils
 import re
 import json
 import threading
@@ -112,59 +114,97 @@ _feed_fetching = False
 _fetching_lock = threading.Lock()
 CACHE_TTL = 60  # Cache for 60 seconds
 
-def fetch_single_feed_sync(name, url, category):
+async def fetch_single_feed_async(client, name, url, category):
     items = []
     try:
-        # Reduced timeout to 3.0 seconds to speed up fetches on dead/unresponsive feeds
-        with httpx.Client(follow_redirects=True, timeout=3.0) as client:
-            response = client.get(url)
-            if response.status_code == 200:
-                feed = feedparser.parse(response.text)
-                for entry in feed.entries[:6]:
-                    title = entry.get("title", "")
-                    link = entry.get("link", "")
-                    struct_time = entry.get("published_parsed")
-                    if struct_time:
+        # Use asyncio sleep + timeout to speed up fetches on dead/unresponsive feeds
+        response = await client.get(url, follow_redirects=True, timeout=5.0)
+        if response.status_code == 200:
+            feed = feedparser.parse(response.text)
+            now_ts = datetime.now().timestamp()
+
+            # Limit entries to top 5
+            for entry in feed.entries[:5]:
+                title = entry.get("title", "")
+                link = entry.get("link", "")
+
+                struct_time = entry.get("published_parsed")
+                timestamp = None
+
+                if struct_time:
+                    try:
+                        timestamp = mktime(struct_time)
+                    except Exception:
+                        pass
+
+                if not timestamp:
+                    # Fallback to dateutil or email utils if published is a string
+                    published_str = entry.get("published", entry.get("pubDate"))
+                    if published_str:
                         try:
-                            timestamp = mktime(struct_time)
+                            parsed_tuple = email.utils.parsedate_tz(published_str)
+                            if parsed_tuple:
+                                timestamp = email.utils.mktime_tz(parsed_tuple)
                         except Exception:
-                            timestamp = datetime.now().timestamp()
-                    else:
-                        timestamp = datetime.now().timestamp()
-                    time_str = datetime.fromtimestamp(timestamp).strftime("%H:%M:%S")
-                    # Extract summary from RSS description
-                    raw_summary = entry.get("summary", entry.get("description", ""))
-                    summary = strip_html(raw_summary)
-                    items.append({
-                        "source": name,
-                        "category": category,
-                        "time": time_str,
-                        "headline": title,
-                        "link": link,
-                        "summary": summary,
-                        "timestamp": timestamp
-                    })
+                            pass
+
+                if not timestamp:
+                    timestamp = now_ts
+
+                # Ensure no future dates and no items older than 7 days
+                if timestamp > now_ts + 3600:
+                    timestamp = now_ts # Normalize future to now
+
+                if now_ts - timestamp > 7 * 24 * 3600:
+                    continue # Skip very old items
+
+                time_str = datetime.fromtimestamp(timestamp).strftime("%H:%M:%S")
+                # Extract summary from RSS description
+                raw_summary = entry.get("summary", entry.get("description", ""))
+                summary = strip_html(raw_summary)
+                items.append({
+                    "source": name,
+                    "category": category,
+                    "time": time_str,
+                    "headline": title,
+                    "link": link,
+                    "summary": summary,
+                    "timestamp": timestamp
+                })
     except Exception as e:
         print(f"Feed error [{name}]: {e}")
     return items
 
-def fetch_all_feeds_sync():
-    from concurrent.futures import ThreadPoolExecutor, as_completed
+async def fetch_all_feeds_async():
     all_items = []
     feeds = load_feeds()
-    # Increased max_workers to 40 to allow full parallel fetching of all RSS feeds
-    with ThreadPoolExecutor(max_workers=40) as executor:
-        futures = {
-            executor.submit(fetch_single_feed_sync, item["name"], item["url"], item["category"]): item["name"]
+
+    # Use httpx AsyncClient with connection pooling
+    limits = httpx.Limits(max_connections=100, max_keepalive_connections=20)
+    async with httpx.AsyncClient(limits=limits) as client:
+        tasks = [
+            fetch_single_feed_async(client, item["name"], item["url"], item["category"])
             for item in feeds
-        }
-        for future in as_completed(futures):
-            try:
-                all_items.extend(future.result())
-            except Exception:
-                pass
+        ]
+        results = await asyncio.gather(*tasks, return_exceptions=True)
+
+    for result in results:
+        if isinstance(result, list):
+            all_items.extend(result)
+
+    # Sort in descending order
     all_items.sort(key=lambda x: x["timestamp"], reverse=True)
-    return all_items[:120]
+    return all_items[:150]
+
+def fetch_all_feeds_sync():
+    # Sync wrapper around async code for compatibility
+    try:
+        loop = asyncio.get_event_loop()
+    except RuntimeError:
+        loop = asyncio.new_event_loop()
+        asyncio.set_event_loop(loop)
+    return loop.run_until_complete(fetch_all_feeds_async())
+
 
 def async_update_feed_cache():
     """Background helper to update cache without blocking client request."""
