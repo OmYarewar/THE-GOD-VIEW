@@ -2,7 +2,6 @@
 
 THE GOD VIEW is a premium, high-fidelity real-time intelligence monitoring dashboard. It combines live geospatial telemetry, dynamic RSS news aggregation, and a fully integrated AI Analyst Agent capable of self-modifying the system, fetching/scraping web pages, and assisting in general tasks.
 
-![Dashboard Preview](static/preview.png) *(Note: Placeholder link for visual documentation)*
 
 ---
 
