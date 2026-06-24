@@ -62,7 +62,7 @@ We have provided a convenient shell script to automate the entire setup process.
 
 1. **Clone the Repository**:
    ```bash
-   git clone https://github.com/<your-username>/THE-GOD-VIEW.git
+   git clone https://github.com/OmYarewar/THE-GOD-VIEW
    cd THE-GOD-VIEW
    ```
 
