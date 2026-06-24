@@ -461,6 +461,17 @@ function selectCountry(name, center) {
     const rb = document.getElementById("dossier-risk");
     rb.textContent = riskText; rb.className = `risk-badge ${riskClass}`;
     document.getElementById("dossier-severity").textContent = riskText;
+
+    // Auto-prompt AI analyst
+    const autoPrompt = `Please find the latest RSS feed for news in ${name}. If you find a good one, add it to the regional category using workspace_manage_rss.`;
+    const aiInput = document.getElementById("ai-input");
+    if(aiInput && !document.getElementById("ai-send-btn").disabled) {
+        aiInput.value = autoPrompt;
+        setTimeout(() => {
+            switchTab("ai");
+            sendAIMessage();
+        }, 500);
+    }
     document.getElementById("dossier-desc").textContent = "Geopolitical corridor scanning active. Infrastructure telemetry normal. Digital traffic and relay channels monitored for regional integrity.";
 
     const matches = filterItemsByCountry(globalFeedItems, name);
@@ -571,7 +582,13 @@ function renderFeedList() {
 
     if (feedMode === "country" && activeCountry) {
         items = filterItemsByCountry(items, activeCountry);
+    } else if (feedMode === "global") {
+        // Hide regional news from the global feed unless explicitly requested by category filter
+        if (selectedCategory === "all") {
+             items = items.filter(i => i.category !== "regional");
+        }
     }
+
     if (selectedCategory !== "all") {
         items = items.filter(i => i.category === selectedCategory);
     }

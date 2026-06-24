@@ -120,7 +120,7 @@ async def fetch_single_feed_async(client, name, url, category):
         # Use asyncio sleep + timeout to speed up fetches on dead/unresponsive feeds
         response = await client.get(url, follow_redirects=True, timeout=5.0)
         if response.status_code == 200:
-            feed = feedparser.parse(response.text)
+            feed = feedparser.parse(response.content)
             now_ts = datetime.now().timestamp()
 
             # Limit entries to top 5
@@ -326,7 +326,7 @@ def run_web_search(query: str) -> str:
             "--output",
             "json"
         ]
-        res = subprocess.run(cmd, capture_output=True, text=True, timeout=20.0)
+        res = subprocess.run(cmd, capture_output=True, text=True, timeout=10.0)
         if res.returncode == 0:
             try:
                 data = json.loads(res.stdout)
@@ -478,6 +478,9 @@ def workspace_manage_rss(action: str, name: str = None, url: str = None, categor
         
         feeds.append({"name": name, "url": url, "category": category})
         if save_feeds(feeds):
+            with _feed_lock:
+                _feed_cache["last_fetch"] = None
+            threading.Thread(target=async_update_feed_cache, daemon=True).start()
             return f"Success: Added new RSS feed: [{category}] {name} ({url})"
         else:
             return "Error: Failed to save updated feeds list."
@@ -491,6 +494,9 @@ def workspace_manage_rss(action: str, name: str = None, url: str = None, categor
             return f"Error: Feed named '{name}' not found."
         
         if save_feeds(updated_feeds):
+            with _feed_lock:
+                _feed_cache["last_fetch"] = None
+            threading.Thread(target=async_update_feed_cache, daemon=True).start()
             return f"Success: Removed RSS feed '{name}'."
         else:
             return "Error: Failed to save updated feeds list."
@@ -554,7 +560,7 @@ def ai_chat():
         "You can fetch, read, and scrape any webpage using the scrapling_fetch_page tool, which supports dynamic JS execution and stealth bypass for Cloudflare. "
         "You are fully empowered to manage RSS feeds and modify the source code of this dashboard. "
         "You can list, read, and write files in the local workspace directory. If the user asks you to modify any frontend logic (HTML, JS, CSS) or backend code (app.py), you can inspect the file contents, write the modifications using workspace_modify_file, and trigger a hot-reload by using workspace_restart_server. "
-        "You can list, add, or remove RSS feeds dynamically using the workspace_manage_rss tool. "
+        "You can list, add, or remove RSS feeds dynamically using the workspace_manage_rss tool. When adding country-specific feeds, ALWAYS use the category 'regional' so they are properly filtered in the global view. "
         "CRITICAL: After you finish executing ALL tool calls, you MUST ALWAYS provide a final text reply summarizing what you did and the results. "
         "Never end your response with only tool calls — always conclude with a clear, readable Markdown summary for the user.\n\n"
         f"=== LATEST DASHBOARD FEED ({len(feed_items)} items) ===\n{feed_context}\n=== END FEED ==="
