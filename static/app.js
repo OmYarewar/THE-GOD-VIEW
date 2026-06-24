@@ -1,3 +1,44 @@
+
+// ===== NOTIFICATIONS =====
+function showNotification(msg, type="info", persistent=false, customContent=null) {
+    const container = document.getElementById("notification-container");
+    if (!container) return;
+
+    const notif = document.createElement("div");
+    notif.className = `sys-notification ${type}`;
+
+    let icon = "ℹ️";
+    if (type === "success") icon = "✅";
+    if (type === "warning") icon = "⚠️";
+    if (type === "error") icon = "❌";
+
+    let innerContent = customContent ? customContent : `<div class="notif-content">${esc(msg)}</div>`;
+
+    notif.innerHTML = `
+        <span class="notif-icon">${icon}</span>
+        ${innerContent}
+        <button class="notif-close">&times;</button>
+    `;
+
+    container.appendChild(notif);
+
+    const closeBtn = notif.querySelector(".notif-close");
+    closeBtn.onclick = () => {
+        notif.classList.add("closing");
+        setTimeout(() => notif.remove(), 300);
+    };
+
+    if (!persistent) {
+        setTimeout(() => {
+            if (notif.parentNode) {
+                notif.classList.add("closing");
+                setTimeout(() => { if (notif.parentNode) notif.remove(); }, 300);
+            }
+        }, 5000);
+    }
+}
+
+
 // THE GOD VIEW — Intelligence Dashboard Engine v3
 
 // ===== THREATS (data only, no map markers) =====
@@ -462,16 +503,8 @@ function selectCountry(name, center) {
     rb.textContent = riskText; rb.className = `risk-badge ${riskClass}`;
     document.getElementById("dossier-severity").textContent = riskText;
 
-    // Auto-prompt AI analyst
-    const autoPrompt = `Please find the latest RSS feed for news in ${name}. If you find a good one, add it to the regional category using workspace_manage_rss.`;
-    const aiInput = document.getElementById("ai-input");
-    if(aiInput && !document.getElementById("ai-send-btn").disabled) {
-        aiInput.value = autoPrompt;
-        setTimeout(() => {
-            switchTab("ai");
-            sendAIMessage();
-        }, 500);
-    }
+    // Auto-prompt AI analyst in background
+    runBackgroundCountryScan(name);
     document.getElementById("dossier-desc").textContent = "Geopolitical corridor scanning active. Infrastructure telemetry normal. Digital traffic and relay channels monitored for regional integrity.";
 
     const matches = filterItemsByCountry(globalFeedItems, name);
@@ -987,3 +1020,87 @@ document.addEventListener("DOMContentLoaded", () => {
     // Give the server a tiny bit of time to start up before checking
     setTimeout(checkForUpdates, 2000);
 });
+
+async function runBackgroundCountryScan(countryName) {
+    const prompt = `Please find the latest RSS feed for news in ${countryName}. If you find a good one, add it to the regional category using workspace_manage_rss.`;
+
+    showNotification(`Scan began for ${countryName}...`, "info", true);
+
+    let addedFeeds = 0;
+    try {
+        const res = await fetch("/api/ai/chat", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ message: prompt, history: [] }) // Empty history for isolated background task
+        });
+
+        if (!res.ok) {
+            throw new Error(`Server error ${res.status}`);
+        }
+
+        const reader = res.body.getReader();
+        const decoder = new TextDecoder();
+        let buffer = "";
+
+        while (true) {
+            const { value, done } = await reader.read();
+            if (done) break;
+
+            buffer += decoder.decode(value, { stream: true });
+            const lines = buffer.split("\n");
+            buffer = lines.pop();
+
+            for (const line of lines) {
+                const trimmed = line.trim();
+                if (!trimmed) continue;
+
+                try {
+                    const data = JSON.parse(trimmed);
+                    if (data.status) {
+                        // Check if a tool call was to add a feed
+                        if (data.status.includes("Adding RSS feed")) {
+                            addedFeeds++;
+                        }
+                    }
+                } catch (e) {}
+            }
+        }
+
+        // Remove the persistent scan notification by simulating close on first info notification that says 'Scan began'
+        const notifs = document.querySelectorAll('.sys-notification.info .notif-content');
+        notifs.forEach(n => {
+            if (n.textContent.includes(`Scan began for ${countryName}`)) {
+                n.closest('.sys-notification').querySelector('.notif-close').click();
+            }
+        });
+
+        if (addedFeeds > 0) {
+            showNotification(`Found ${addedFeeds} feed(s) for ${countryName}. Server restarting & loading...`, "success");
+            // Automatically refresh feeds after a short delay
+            setTimeout(fetchFeed, 2000);
+        } else {
+            const customContent = `
+                <div class="notif-content">
+                    <div>No feeds found for ${countryName}.</div>
+                    <button class="ai-scan-btn" onclick="openAIForTopic('${countryName}')">
+                        ⚡ AI Scan Topic
+                    </button>
+                </div>
+            `;
+            showNotification("", "warning", true, customContent);
+        }
+
+    } catch (e) {
+        console.error("Background scan error:", e);
+        showNotification(`Error scanning for ${countryName} feeds.`, "error");
+    }
+}
+
+function openAIForTopic(topic) {
+    const aiInput = document.getElementById("ai-input");
+    if (aiInput) {
+        aiInput.value = `Can you do a deep search for news RSS feeds regarding ${topic}?`;
+        switchTab("ai");
+        sendAIMessage();
+    }
+}

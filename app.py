@@ -118,7 +118,7 @@ async def fetch_single_feed_async(client, name, url, category):
     items = []
     try:
         # Use asyncio sleep + timeout to speed up fetches on dead/unresponsive feeds
-        response = await client.get(url, follow_redirects=True, timeout=5.0)
+        response = await client.get(url, follow_redirects=True, timeout=2.5)
         if response.status_code == 200:
             feed = feedparser.parse(response.content)
             now_ts = datetime.now().timestamp()
