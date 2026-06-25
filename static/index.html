@@ -39,7 +39,14 @@
                     <span id="sys-dot"></span>
                     <span>ONLINE</span>
                 </div>
-                <button id="settings-btn" title="Settings" aria-label="Open Settings">
+
+                <button id="live-news-btn" title="Live News Channels" aria-label="Open Live News">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="2" y="7" width="20" height="15" rx="2" ry="2"></rect>
+                        <polyline points="17 2 12 7 7 2"></polyline>
+                    </svg>
+                </button>
+<button id="settings-btn" title="Settings" aria-label="Open Settings">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <circle cx="12" cy="12" r="3"/>
                         <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
@@ -254,7 +261,17 @@
                     <label for="setting-model">Model ID</label>
                     <input type="text" id="setting-model" placeholder="gpt-4o-mini" value="gpt-4o-mini">
                 </div>
-                <div class="settings-actions">
+
+                <div class="settings-group">
+                    <h3>Theme</h3>
+                    <label for="setting-theme">Select Theme</label>
+                    <select id="setting-theme">
+                        <option value="dark-green">Dark Green (Default)</option>
+                        <option value="dark-cyan">Dark Cyan</option>
+                        <option value="light">Light</option>
+                    </select>
+                </div>
+<div class="settings-actions">
                     <button id="settings-save-btn">Save Configuration</button>
                     <span id="settings-feedback" class="hidden">Saved ✓</span>
                 </div>
@@ -263,7 +280,32 @@
     </div>
 
 
-    <!-- ===== NOTIFICATIONS ===== -->
+
+    <!-- ===== LIVE NEWS MODAL ===== -->
+    <div id="livenews-overlay" class="hidden">
+        <div id="livenews-modal">
+            <div id="livenews-header">
+                <h2>📺 Live News Channels</h2>
+                <button id="livenews-close-btn" aria-label="Close">&times;</button>
+            </div>
+            <div id="livenews-body">
+                <div class="livenews-group">
+                    <label for="livenews-country">Filter by Country</label>
+                    <select id="livenews-country">
+                        <option value="">All</option>
+                        <option value="US">United States</option>
+                        <option value="UK">United Kingdom</option>
+                        <option value="France">France</option>
+                        <option value="Qatar">Qatar</option>
+                    </select>
+                </div>
+                <div id="livenews-list" style="margin-top: 10px; display: grid; gap: 10px;">
+                    <!-- Channels will be populated here -->
+                </div>
+            </div>
+        </div>
+    </div>
+<!-- ===== NOTIFICATIONS ===== -->
     <div id="notification-container"></div>
 
     <script src="/static/app.js"></script>

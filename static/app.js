@@ -1104,3 +1104,103 @@ function openAIForTopic(topic) {
         sendAIMessage();
     }
 }
+
+
+// ===== THEME MANAGEMENT =====
+function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+}
+
+// ===== LIVE NEWS MANAGEMENT =====
+const livenewsBtn = document.getElementById("live-news-btn");
+const livenewsOverlay = document.getElementById("livenews-overlay");
+const livenewsCloseBtn = document.getElementById("livenews-close-btn");
+const livenewsCountry = document.getElementById("livenews-country");
+const livenewsList = document.getElementById("livenews-list");
+
+if (livenewsBtn) livenewsBtn.addEventListener("click", () => {
+    livenewsOverlay.classList.remove("hidden");
+    loadLiveNews();
+});
+if (livenewsCloseBtn) livenewsCloseBtn.addEventListener("click", () => livenewsOverlay.classList.add("hidden"));
+if (livenewsOverlay) livenewsOverlay.addEventListener("click", (e) => {
+    if (e.target === livenewsOverlay) livenewsOverlay.classList.add("hidden");
+});
+if (livenewsCountry) livenewsCountry.addEventListener("change", () => loadLiveNews());
+
+async function loadLiveNews() {
+    if (!livenewsList) return;
+    livenewsList.innerHTML = "Loading...";
+    const country = livenewsCountry ? livenewsCountry.value : "";
+    try {
+        const res = await fetch(`/api/live-channels?country=${country}`);
+        const channels = await res.json();
+
+        if (channels.length === 0) {
+            livenewsList.innerHTML = "<div>No channels found for this region.</div>";
+            return;
+        }
+
+        let html = "";
+        channels.forEach(ch => {
+            html += `
+                <div class="livenews-item">
+                    <div>
+                        <h4>${ch.name}</h4>
+                        <span>${ch.country}</span>
+                    </div>
+                    <a href="${ch.url}" target="_blank">Watch Live</a>
+                </div>
+            `;
+        });
+        livenewsList.innerHTML = html;
+    } catch (e) {
+        livenewsList.innerHTML = "<div>Error loading channels.</div>";
+    }
+}
+
+// Intercept original setting handlers
+const originalInitSettings = window.initSettings;
+
+document.addEventListener("DOMContentLoaded", () => {
+    const origFetchSettings = fetchSettings;
+    window.fetchSettings = async function() {
+        await origFetchSettings();
+        fetch("/api/settings").then(r => r.json()).then(data => {
+            const themeInput = document.getElementById("setting-theme");
+            if (themeInput && data.theme) {
+                themeInput.value = data.theme;
+                applyTheme(data.theme);
+            } else {
+                applyTheme('dark-green');
+            }
+        });
+    };
+
+    const ssb = document.getElementById("settings-save-btn");
+    if(ssb) {
+        const oldClick = ssb.onclick;
+        ssb.addEventListener("click", async (e) => {
+            const theme = document.getElementById("setting-theme").value;
+            applyTheme(theme);
+
+            try {
+                await fetch("/api/settings", {
+                    method: "POST",
+                    headers: {"Content-Type": "application/json"},
+                    body: JSON.stringify({ theme: theme })
+                });
+            } catch (err) {}
+        });
+    }
+
+    fetch("/api/settings").then(r => r.json()).then(data => {
+        if (data.theme) {
+            applyTheme(data.theme);
+            const themeInput = document.getElementById("setting-theme");
+            if(themeInput) themeInput.value = data.theme;
+        } else {
+            applyTheme('dark-green');
+        }
+    });
+});
