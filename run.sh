@@ -31,4 +31,4 @@ fi
 
 # Run the application
 echo "Starting the application..."
-python3 app.py
+uvicorn app:app --host 127.0.0.1 --port 5000
